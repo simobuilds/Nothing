@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: private-messaging-app
+    name: simas-chat
     runtime: node
     buildCommand: npm ci --include=dev && npm ci --prefix server --include=dev && npm run build
     startCommand: npm start --prefix server

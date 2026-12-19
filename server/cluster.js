@@ -1,3 +1,4 @@
+require("./loadEnv");
 const cluster = require("cluster");
 const http = require("http");
 const { setupMaster } = require("@socket.io/sticky");
@@ -22,8 +23,8 @@ if (cluster.isMaster) {
   });
   const PORT = process.env.PORT || 3000;
 
-  httpServer.listen(PORT, () =>
-    console.log(`server listening at http://localhost:${PORT}`)
+  httpServer.listen(PORT, "0.0.0.0", () =>
+    console.log(`server listening at http://0.0.0.0:${PORT}`)
   );
   // start a lightweight health endpoint on a separate port
   try {
@@ -48,7 +49,9 @@ if (cluster.isMaster) {
       res.writeHead(404);
       res.end();
     });
-    healthServer.listen(HEALTH_PORT, () => console.log(`health listening at http://localhost:${HEALTH_PORT}/health`));
+    healthServer.listen(HEALTH_PORT, "127.0.0.1", () =>
+      console.log(`health listening at http://127.0.0.1:${HEALTH_PORT}/health`)
+    );
   } catch (e) {
     console.warn('Failed to start health endpoint', e);
   }

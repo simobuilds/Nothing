@@ -1,3 +1,4 @@
+require('./loadEnv');
 const Redis = require('ioredis');
 
 const redisUrl = process.env.REDIS_URL && process.env.REDIS_URL.trim();

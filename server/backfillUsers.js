@@ -1,5 +1,4 @@
-const Redis = require('ioredis');
-const client = new Redis();
+const client = require('./redisClient');
 
 async function main() {
   console.log('Starting backfill of users ZSET...');

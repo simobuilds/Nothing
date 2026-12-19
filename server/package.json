@@ -11,6 +11,7 @@
   "dependencies": {
     "@socket.io/sticky": "^1.0.0",
     "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
     "ioredis": "^4.22.0",
     "socket.io": "^4.0.0",
     "socket.io-redis": "^6.0.1"
